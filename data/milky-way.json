@@ -1,0 +1,66 @@
+{
+ "facts": [
+  {
+   "value": "100–400 מיליארד",
+   "he": "כוכבים. אי אפשר לספור מבפנים, ולכן זה טווח.",
+   "en": "stars. We cannot count from the inside, so it is a range.",
+   "source": "Royal Observatory Greenwich",
+   "url": "https://www.rmg.co.uk/stories/space-astronomy/guide-milky-way-our-home-galaxy",
+   "term": "milky-way"
+  },
+  {
+   "value": "כ-100,000 שנות אור",
+   "he": "רוחב הדיסקה. במדידה לפי בהירות הקצה: כ-87,000.",
+   "en": "width of the disc; about 87,000 when measured by edge brightness.",
+   "source": "Royal Observatory Greenwich",
+   "url": "https://www.rmg.co.uk/stories/space-astronomy/guide-milky-way-our-home-galaxy",
+   "term": "galactic-disc"
+  },
+  {
+   "value": "26,000–27,000 שנות אור",
+   "he": "המרחק שלנו מהמרכז, בערך באמצע הדרך לקצה.",
+   "en": "from us to the centre, about halfway to the edge.",
+   "source": "ESO",
+   "url": "https://www.eso.org/public/blog/our-quest-for-sagittarius-a/",
+   "term": "galactic-center"
+  },
+  {
+   "value": "4.3 מיליון שמשות",
+   "he": "מסת החור השחור שבמרכז, קשת A*.",
+   "en": "mass of the central black hole, Sagittarius A*.",
+   "source": "ESO",
+   "url": "https://www.eso.org/public/blog/our-quest-for-sagittarius-a/",
+   "term": "sagittarius-a"
+  },
+  {
+   "value": "כ-250 מיליון שנה",
+   "he": "הקפה אחת של השמש סביב המרכז. בפעם הקודמת הדינוזאורים רק הופיעו.",
+   "en": "for the Sun to circle the centre once. Last time around, dinosaurs were just appearing.",
+   "source": "NASA",
+   "url": "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html",
+   "term": "galactic-year"
+  },
+  {
+   "value": "כ-13.6 מיליארד שנה",
+   "he": "גיל הכוכבים הוותיקים בגלקסיה.",
+   "en": "age of the galaxy's oldest stars.",
+   "source": "Royal Observatory Greenwich",
+   "url": "https://www.rmg.co.uk/stories/space-astronomy/guide-milky-way-our-home-galaxy",
+   "term": "globular-cluster"
+  }
+ ],
+ "unknown": [
+  [
+   "כמה זרועות ראשיות יש לה: שתיים או ארבע",
+   "Whether it has two or four major arms"
+  ],
+  [
+   "ממה עשוי החומר האפל, שהוא רוב המסה שלה",
+   "What dark matter, most of its mass, is made of"
+  ],
+  [
+   "אם היא תתנגש באנדרומדה: לפי מחקר מ-2025 הסיכוי כ-50% ב-10 מיליארד השנים הבאות",
+   "Whether it will hit Andromeda: a 2025 study gives about 50% in the next 10 billion years"
+  ]
+ ]
+}

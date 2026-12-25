@@ -31,11 +31,36 @@
    "id": "sky",
    "he": "מה רואים בשמיים",
    "en": "In the sky"
+  },
+  {
+   "id": "stars",
+   "he": "כוכבים",
+   "en": "Stars"
+  },
+  {
+   "id": "galaxies",
+   "he": "שביל החלב וגלקסיות",
+   "en": "The Milky Way and galaxies"
+  },
+  {
+   "id": "missions",
+   "he": "משימות וטלסקופים",
+   "en": "Missions and telescopes"
+  },
+  {
+   "id": "cosmos",
+   "he": "היקום והמפץ הגדול",
+   "en": "The universe and the Big Bang"
   }
  ],
  "terms": [
-  "terms-solar-system.json"
+  "terms-solar-system.json",
+  "terms-galaxy.json",
+  "terms-cosmos.json"
  ],
  "bodies": "bodies.json",
- "near": "near-earth.json"
+ "near": "near-earth.json",
+ "galaxy": "milky-way.json",
+ "group": "local-group.json",
+ "bigbang": "big-bang.json"
 }

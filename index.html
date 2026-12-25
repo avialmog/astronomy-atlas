@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>אטלס מערכת השמש</title>
-<meta name="claude:search" content="Interactive Hebrew and English atlas of the Solar System and near-Earth space. A daily research section lists sourced space news. A moving map shows where the planets are on any date, a height ladder runs from airliners to the Moon and beyond, and a searchable bilingual glossary explains astronomy terms. Readers can add terms of their own. Dark petrol page with an orange Sun; also an astronomy dictionary or space encyclopedia.">
+<meta name="claude:search" content="Interactive Hebrew and English atlas of the Solar System, near-Earth space and the Milky Way. Tabs lead to pages on the Solar System, near space, the Milky Way, the Local Group and the Big Bang. A daily research section lists sourced space news. A moving map shows where the planets are on any date, a height ladder runs from airliners to the Moon and beyond, and a searchable bilingual glossary explains astronomy terms. Readers can add terms of their own. Dark petrol page with an orange Sun; also an astronomy dictionary or space encyclopedia.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0c2024;--deep:#081619;--ink:#eef4ee;--soft:#a9c2bf;--line:#2b474b;--sun:#ff8a4c}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Secular One",Assistant,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}p{margin:0;max-width:66ch}
@@ -23,6 +23,11 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
 </head>
 <body>
 <style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,4px);scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:13px 12px 10px;border-bottom:3px solid transparent;min-height:44px}nav a[aria-current]{border-color:var(--sun);color:var(--sun);font-weight:700}[data-view][hidden]{display:none}
+</style>
+<nav id="nav" aria-label="עמודים"><a href="#solar">מערכת השמש</a><a href="#near-earth">החלל הקרוב</a><a href="#galaxy-page">שביל החלב</a><a href="#local-group">הקבוצה המקומית</a><a href="#big-bang">המפץ הגדול</a><a href="#updates">חדש</a><a href="#terms-page">מילון</a><a href="#next">תוכנית</a></nav>
+<style>
 .hero{background:var(--deep);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 #map{width:100%;aspect-ratio:1;max-height:78vh;display:block;touch-action:manipulation}
 #map .orb{fill:none;stroke:var(--line)}#map .orb.on{stroke:var(--sun);stroke-width:1.6}#map text{fill:var(--ink);font:600 15px Assistant,Arial;pointer-events:none}#map g{cursor:pointer}
@@ -33,12 +38,12 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
 #body h3{font-size:32px}#body h3 span{color:var(--soft);font-size:20px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header class="band" style="background:var(--deep)"><div class="in hero">
+<header class="band" data-view="solar" style="background:var(--deep)"><div class="in hero">
   <div><svg id="map" viewBox="-400 -400 800 800" role="img" aria-label="מפת כוכבי הלכת סביב השמש"></svg>
     <div class="tools"><button id="play">הפעלה</button><button id="today">היום</button><span id="date"></span><input id="when" type="range" min="-3650" max="3650" value="0" aria-label="ימים מהיום"></div>
     <p class="soft" style="font-size:14px;margin-top:8px">מבט מצפון. הכיוונים מחושבים בקירוב לתאריך; המרחקים והגדלים לא לפי קנה מידה.</p></div>
-  <div><h1>אטלס מערכת השמש</h1><p class="soft" style="margin-top:12px">איפה כוכבי הלכת עכשיו, מה יש בחלל שסביבנו, ומה פירוש המונחים, בעברית ובאנגלית.</p>
-    <div class="names" id="names" role="group" aria-label="בחירת כוכב לכת"></div><div id="body" aria-live="polite">טוען את בסיס הידע…</div></div>
+  <div><h1>אטלס מערכת השמש</h1><p class="soft" style="margin-top:12px">איפה כוכבי הלכת עכשיו, מה יש בחלל שסביבנו, מה ידוע על שביל החלב, ומה פירוש המונחים, בעברית ובאנגלית.</p>
+    <p id="teaser" style="margin-top:10px"></p><div class="names" id="names" role="group" aria-label="בחירת כוכב לכת"></div><div id="body" aria-live="polite">טוען את בסיס הידע…</div></div>
 </div></header>
 
 <style>
@@ -48,7 +53,7 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
 #news h3{margin:4px 0 0}#news p{margin-top:8px}#news small,#news .see{font-size:15px}#moreNews{margin-top:22px}
 @media(max-width:700px){#news,#news article:first-child{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="new band" id="new" hidden><div class="in"><h2>חדש במערכת השמש ומעבר לה</h2><p style="margin-top:10px" id="ran"></p><div id="news"></div><button id="moreNews" hidden>עדכונים קודמים</button></div></section>
+<section class="new band" data-view="updates" hidden><div class="in"><h2>חדש בחלל</h2><p style="margin-top:10px" id="ran"></p><div id="news"></div><button id="moreNews" hidden>עדכונים קודמים</button></div></section>
 
 <style>
 .near{background:#d9e8e1;color:#0c2024}.near .soft{color:#3e5d5f}.near a{color:#a33a0c}
@@ -57,12 +62,51 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}.nums b{display:block;font:400 clamp(30px,5vw,50px)/1 "Secular One",Arial}
 @media(max-width:700px){#ladder li{grid-template-columns:minmax(0,1fr) auto}#ladder .bar{grid-column:1/-1;grid-row:2}.nums{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="near band" id="near"><div class="in">
+<section class="near band" data-view="near-earth" hidden><div class="in">
   <h2>החלל הקרוב מתחיל בגובה 100 ק״מ</h2><p style="margin-top:10px">כל מדרגה גדולה פי כמה מקודמתה, לכן אורך הפסים לוגריתמי. מתחת לכל מרחק: כמה זמן הייתה נמשכת נסיעה לשם במהירות 100 קמ״ש.</p>
   <ol id="ladder"></ol>
   <div class="nums" id="nums"><div><b>15,800</b>לוויינים פעילים בערך, נובמבר 2026<br><a href="https://sdup.esoc.esa.int/discosweb/statistics/">סוכנות החלל האירופית</a></div>
   <div><b>47,280</b>עצמים במעקב סביב כדור הארץ, בערך, כולל פסולת חלל<br><a href="https://newspaceeconomy.ca/2026/11/03/updated-esa-space-environment-statistics/">נתוני ESA, נובמבר 2026</a></div>
   <div><b>41,958</b>אסטרואידים קרובים לכדור הארץ שהתגלו עד יולי 2026<br><a href="https://neo.ssa.esa.int/documents/d/guest/newsletter-july-2026">מרכז NEO של ESA</a></div></div>
+</div></section>
+
+<style>
+.gal{background:var(--deep)}@media(max-width:820px){#map text{font-size:25px}#galaxy text,#group text{font-size:31px}}
+.gal .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#galaxy{width:100%;aspect-ratio:1;display:block}#galaxy text{fill:var(--ink);font:600 23px Assistant,Arial;text-anchor:middle;paint-order:stroke;stroke:#081619;stroke-width:5px}
+#gfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:22px}#gfacts b{display:block;font:400 25px/1.15 "Secular One",Arial;color:var(--sun)}#gfacts small,.unk small{font-size:15px;display:block}#gfacts p{margin-top:4px}
+.unk{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.unk li{border-top:2px solid var(--sun);padding-top:10px}
+@media(max-width:900px){.gal .top{grid-template-columns:minmax(0,1fr)}}@media(max-width:640px){.unk{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){#gfacts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="gal band" data-view="galaxy-page" hidden><div class="in"><div class="top">
+  <div><svg id="galaxy" viewBox="-400 -400 800 800" role="img" aria-label="שביל החלב מלמעלה, עם מיקום השמש"></svg><p class="soft" style="font-size:14px">ציור סכמטי, מבט מצפון הגלקסיה. אי אפשר לצלם את שביל החלב מבחוץ, כי אנחנו בתוכו.</p></div>
+  <div><h2>שביל החלב, הבית הגדול שלנו</h2><p style="margin-top:10px">גלקסיה שטוחה עם מוט של כוכבים במרכז וזרועות מתעקלות. כל כוכב שרואים בעין בלילה שייך אליה.</p><div id="gfacts"></div></div></div>
+  <h3 style="margin-top:36px">מה עוד לא יודעים</h3><ul class="unk" id="unk"></ul>
+</div></section>
+
+<style>
+.grp{background:#13323a}#group{width:100%;aspect-ratio:8/7;display:block}#group text{fill:var(--ink);font:600 23px Assistant,Arial;text-anchor:middle;paint-order:stroke;stroke:#13323a;stroke-width:5px}#group a{cursor:pointer}
+.grp .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.pair b{display:block;font:400 28px/1.15 "Secular One",Arial;color:var(--sun)}
+#members{list-style:none;margin:16px 0 0;padding:0}#members li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,20em);gap:4px 20px;align-items:center;padding:12px 0;border-top:1px solid #2f5560}#members .bar{height:14px;background:#24505a}#members .bar i{display:block;height:100%;min-width:3px;background:var(--sun)}
+@media(max-width:820px){.grp .top,#members li{grid-template-columns:minmax(0,1fr)}}
+.bang{background:var(--deep)}#cone{width:100%;display:block;direction:ltr}#cone g{cursor:pointer}#steps{display:flex;gap:8px;overflow-x:auto;margin-top:16px;padding-bottom:6px}#steps button{flex:none}
+#stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px;margin-top:20px;min-height:130px}#stage h3{grid-column:1/-1;font-size:30px}#stage h3 span{color:var(--sun)}
+#mix{margin-top:16px}#mix div.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:4px 18px;align-items:center;padding:8px 0}#mix .bar{height:22px;background:var(--line)}#mix .bar i{display:block;height:100%;background:var(--sun)}#mix b{font-size:22px}
+@media(max-width:640px){#stage{grid-template-columns:minmax(0,1fr)}#mix div.row{grid-template-columns:minmax(0,1fr) auto}#mix .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="grp band" data-view="local-group" hidden><div class="in"><div class="top">
+  <div><svg id="group" viewBox="-400 -350 800 700" role="img" aria-label="הגלקסיות העיקריות בקבוצה המקומית"></svg><p class="soft" style="font-size:14px">ציור סכמטי. הכיוונים, הגדלים והמרחקים בו אינם לפי קנה מידה; המרחקים הנכונים בפסים למטה.</p></div>
+  <div><h2>הקבוצה המקומית, השכונה שלנו ביקום</h2><p style="margin-top:12px">שלוש גלקסיות גדולות ועשרות גלקסיות קטנות שכוח המשיכה מחזיק יחד. אנדרומדה ושביל החלב הן הכבדות ביותר, ורוב הקטנות מקיפות אחת מהן.</p><p lang="en" class="soft" style="margin-top:8px">Three large galaxies and dozens of small ones, held together by gravity.</p>
+  <div class="pair"><div><b>כ-10 מיליון</b>שנות אור, רוחב הקבוצה<br><a href="https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html">NASA</a></div><div><b>80 ויותר</b>גלקסיות מוכרות, רובן ננסיות. המספר תלוי בגבול ועולה עם הזמן.<br><a href="https://en.wikipedia.org/wiki/Local_Group">ויקיפדיה</a></div></div></div></div>
+  <h3 style="margin-top:36px">כמה רחוק, ומתי יצא האור שרואים היום</h3><ol id="members"></ol>
+</div></section>
+
+<section class="bang band" data-view="big-bang" hidden><div class="in">
+  <h2>המפץ הגדול: איך היקום התחיל</h2><p style="margin-top:12px">לפני כ-13.8 מיליארד שנה היקום היה צפוף וחם מאוד, ומאז הוא מתפשט ומתקרר. זה לא היה פיצוץ בתוך חלל ריק: המרחב עצמו התפשט. בחרו שלב.</p>
+  <svg id="cone" viewBox="0 0 1200 400" role="img" aria-label="התפשטות היקום מהרגע הראשון ועד היום"></svg><div id="steps" role="group" aria-label="שלבים"></div><div id="stage" aria-live="polite"></div>
+  <h3 style="margin-top:36px">איך יודעים</h3><ul class="unk" id="evid"></ul>
+  <h3 style="margin-top:36px">ממה היקום עשוי היום</h3><div id="mix"></div>
+  <h3 style="margin-top:30px">מה עוד לא יודעים</h3><ul class="unk" id="bunk"></ul><p style="margin-top:20px" id="bsrc"></p>
 </div></section>
 
 <style>
@@ -73,7 +117,7 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
 #add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}#add label{display:grid;gap:4px}#add textarea{min-height:110px}#add .wide{grid-column:1/-1}
 @media(max-width:640px){#add{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="terms"><div class="in">
+<section class="band" data-view="terms-page" hidden><div class="in">
   <h2>מילון מונחים</h2>
   <div class="find"><input id="q" type="search" placeholder="חיפוש בעברית או באנגלית" aria-label="חיפוש מונח"><select id="cat" aria-label="נושא"><option value="">כל הנושאים</option></select></div>
   <p class="soft" id="count" aria-live="polite"></p><div id="list"></div>
@@ -84,9 +128,9 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
 #stages h3{display:flex;justify-content:space-between;gap:12px}#stages .bar{height:12px;background:#b4cdc6;margin:8px 0}#stages .bar i{display:block;height:100%;background:#0f4c52}#stages .now .bar i{background:#d9531e}
 @media(max-width:700px){#stages{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="plan band" id="plan" hidden><div class="in"><h2>לאן ממשיכים</h2><p style="margin-top:10px">כל יום נוספים עד חמישה מונחים מהשלב הנוכחי. המספר הוא כמות המונחים שכבר יש מתוך היעד.</p><ol id="stages"></ol></div></section>
+<section class="plan band" data-view="next" hidden><div class="in"><h2>לאן ממשיכים</h2><p style="margin-top:10px">כל יום נוספים עד חמישה מונחים מהשלב הנוכחי, וגם הסבר לכל מונח חדש שמופיע בחדשות. המספר הוא כמות המונחים שכבר יש מתוך היעד.</p><ol id="stages"></ol></div></section>
 
-<section class="band" style="background:var(--deep)"><div class="in">
+<section class="band" data-view="terms-page" hidden style="background:var(--deep)"><div class="in">
   <h2>הוספת מונח</h2><p class="soft" style="margin-top:10px" id="addNote">מונח שתוסיפו נשמר כאן ומופיע מיד במילון, עם הסימון ״נוסף באתר״.</p>
   <form id="add"><label>המונח בעברית<input id="f-he" required maxlength="80"></label><label>המונח באנגלית<input id="f-en" required maxlength="80" dir="ltr"></label>
   <label>הסבר בעברית<textarea id="f-dhe" required maxlength="900"></textarea></label><label>הסבר באנגלית<textarea id="f-den" maxlength="900" dir="ltr"></textarea></label>
@@ -147,6 +191,48 @@ function drawNear(list) {
     el("div", { className: "bar" }, el("i", { style: `width:${((Math.log10(x.km) - low) / (max - low) * 100).toFixed(1)}%` })), el("div", { className: "far" }, `${n(x.km)} ק״מ`, el("small", { textContent: x.km === 100 ? "שעה אחת" : x.km < 100 ? `${n(x.km * .6)} דקות` : time(x.km / 100) })))));
 }
 
+function drawGalaxy(g) {
+  const m = $("galaxy"), k = 7.2, sun = Math.PI / 2, p = Math.tan(12.5 * Math.PI / 180), seed = i => { const v = Math.sin(i * 127.1) * 43758.5; return v - Math.floor(v); };
+  const at = (r, a) => [Math.cos(a) * r * k, Math.sin(a) * r * k], defs = sv("defs", {}, m), gr = sv("radialGradient", { id: "glow" }, defs);
+  for (const [o, c, q] of [[0, "#ffe3b0", 1], [.25, "#e8a874", .55], [.6, "#5f8f97", .22], [1, "#0c2024", 0]]) sv("stop", { offset: o, "stop-color": c, "stop-opacity": q }, gr);
+  sv("circle", { r: 385, fill: "url(#glow)" }, m);
+  const arm = (r0, from, to, w, c, o) => { let d = ""; for (let r = from; r <= to; r += .4) { const [x, y] = at(r, sun - Math.log(r / r0) / p); d += (d ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } sv("path", { d, fill: "none", stroke: c, "stroke-width": w, "stroke-linecap": "round", opacity: o }, m); };
+  // רדיוס כל זרוע, באלפי שנות אור, בכיוון השמש
+  for (const [r0, big] of [[15.5, 1], [22, 0], [31.1, 1], [44, 0]]) { arm(r0, 11, 49, big ? 40 : 26, "#7fb3bd", .16); arm(r0, 11, 47, big ? 18 : 10, "#bfe0e0", .24);
+    for (let i = 0; i < (big ? 170 : 100); i++) { const r = 11 + seed(i + r0) * 37, [x, y] = at(r + (seed(i * 3 + r0) - .5) * 4, sun - Math.log(r / r0) / p); sv("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: (.7 + seed(i * 7) * 1.7).toFixed(1), fill: i % 5 ? "#e6f4f2" : "#ffb08a", opacity: .8 }, m); } }
+  arm(26.3, 23.5, 30, 14, "#ff8a4c", .5);
+  sv("ellipse", { rx: 34, ry: 108, fill: "#ffd9a0", opacity: .55, transform: "rotate(27)" }, m); sv("ellipse", { rx: 48, ry: 52, fill: "#fff0cf", opacity: .75 }, m); sv("circle", { r: 7, fill: "#081619" }, m);
+  const [sx, sy] = at(26.5, sun); sv("circle", { cx: sx, cy: sy, r: 13, fill: "none", stroke: "#ff8a4c", "stroke-width": 3 }, m); sv("circle", { cx: sx, cy: sy, r: 6, fill: "#ffc36b" }, m);
+  const on = (r0, deg) => { const a = deg * Math.PI / 180; return at(r0 * Math.exp(-(a - sun) * p), a); };
+  for (const [[x, y], t] of [[[0, -66], "קשת A*, במרכז"], [[sx, sy + 40], "אנחנו כאן"], [on(31.1, 40), "זרוע פרסאוס"], [on(15.5, -55), "זרוע מגן-קנטאורוס"], [on(22, 160), "זרוע קשת"], [[-170, 150], "זרוע אוריון"]]) sv("text", { x, y }, m).textContent = t;
+  $("gfacts").replaceChildren(...g.facts.map(f => el("div", {}, el("b", { textContent: f.value }), el("p", { textContent: f.he }), el("small", { lang: "en", className: "soft", textContent: f.en }), el("small", {}, el("a", { href: "#t-" + f.term, textContent: "למונח" }), " · ", ...link(f.url, f.source)))));
+  $("unk").replaceChildren(...g.unknown.map(([a, b]) => el("li", {}, a, el("small", { lang: "en", className: "soft", textContent: b }))));
+}
+
+function drawGroup(a) {
+  const m = $("group"); for (let i = 0; i < 70; i++) sv("circle", { cx: Math.sin(i * 12.99) * 395, cy: Math.sin(i * 78.2 + 2) * 345, r: i % 6 ? 1 : 1.8, fill: "#6d9aa3" }, m);
+  for (const g of a) { const e = sv("g", { transform: `translate(${g.x} ${g.y})` }, m), z = g.size;
+    if (z > 30) { for (const k of [1, .78, .55]) sv("ellipse", { rx: z * k, ry: z * k * .42, fill: g.color, opacity: .26, transform: "rotate(-24)" }, e); sv("ellipse", { rx: z * .8, ry: z * .3, fill: "none", stroke: "#fff", "stroke-width": 1.5, opacity: .45, transform: "rotate(-24)" }, e); sv("circle", { r: z * .19, fill: "#fff4da" }, e); }
+    else for (let i = 0; i < 9; i++) sv("circle", { cx: Math.sin(i * 2.4) * z * .6 * (i / 9), cy: Math.cos(i * 2.4) * z * .45 * (i / 9), r: z * .3, fill: g.color, opacity: .4 }, e);
+    sv("text", { y: (z > 30 ? z * .5 : z) + 28 }, e).textContent = g.he; }
+  $("members").replaceChildren(...a.filter(g => g.kly).map(g => el("li", {}, el("div", {}, el("b", {}, el("a", { href: "#t-" + g.term, textContent: g.he })), el("br"), el("span", { lang: "en", className: "soft", textContent: g.en })),
+    el("div", {}, el("div", { className: "bar" }, el("i", { style: `width:${g.kly / 30}%` })), el("small", { textContent: `${g.kly < 1000 ? n(g.kly * 1000) : n(g.kly / 1000, 1) + " מיליון"} שנות אור. האור יצא לפני אותו מספר שנים.` })), el("div", {}, g.about_he, el("small", { lang: "en", className: "soft", style: "display:block", textContent: g.about_en })))));
+}
+function drawBang(g) {
+  const m = $("cone"), N = g.stages.length, X = i => 60 + i * 180, H = x => 14 + 60 * Math.min(1, x / 90) + 95 * Math.pow(x / 1200, 1.7);
+  let top = "", bot = ""; for (let x = 20; x <= 1190; x += 10) { top += `${top ? "L" : "M"}${x} ${(200 - H(x - 20)).toFixed(1)}`; bot = `L${x} ${(200 + H(x - 20)).toFixed(1)}` + bot; }
+  const gr = sv("linearGradient", { id: "hot" }, sv("defs", {}, m)); for (const [o, c] of [[0, "#fff6dc"], [.12, "#ffb85c"], [.42, "#b5452a"], [.52, "#1b2c33"], [1, "#1c4a57"]]) sv("stop", { offset: o, "stop-color": c }, gr);
+  sv("path", { d: top + bot + "Z", fill: "url(#hot)" }, m);
+  for (let i = 0; i < 90; i++) { const x = 760 + (i * 47) % 420, y = 200 + Math.sin(i * 91.7) * (H(x) - 14); sv("circle", { cx: x, cy: y, r: x > 900 && i % 4 === 0 ? 4 : 1.7, fill: i % 3 ? "#e6f4f2" : "#ffc36b", opacity: .85 }, m); }
+  const show = i => { const t = g.stages[i]; [...$("steps").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i)); rings.forEach((e, k) => { e.setAttribute("stroke", k === i ? "#ffffff" : "#081619"); e.setAttribute("stroke-width", k === i ? 6 : 2); });
+    $("stage").replaceChildren(el("h3", {}, el("span", { textContent: t.t_he }), ": " + t.title_he), el("p", {}, t.text_he + " ", el("a", { href: "#t-" + t.term, textContent: "למונח" })), el("p", { lang: "en", className: "soft" }, el("b", { textContent: `${t.t_en}: ${t.title_en}. ` }), t.text_en)); };
+  const rings = g.stages.map((t, i) => { const e = sv("ellipse", { cx: X(i), cy: 200, rx: 12, ry: H(X(i) - 20), fill: t.color, "fill-opacity": .5 }, m); e.style.cursor = "pointer"; e.onclick = () => show(i); return e; });
+  $("steps").replaceChildren(...g.stages.map((t, i) => el("button", { textContent: t.t_he, onclick: () => show(i) }))); show(3);
+  $("evid").replaceChildren(...g.evidence.map(([a, b, t]) => el("li", {}, a + " ", el("a", { href: "#t-" + t, textContent: "למונח" }), el("small", { lang: "en", className: "soft", textContent: b }))));
+  $("mix").replaceChildren(...g.content.map(([a, b, v, t]) => el("div", { className: "row" }, el("div", {}, el("a", { href: "#t-" + t, textContent: a }), el("small", { lang: "en", className: "soft", style: "display:block", textContent: b })), el("div", { className: "bar" }, el("i", { style: `width:${v}%` })), el("b", { textContent: v + "%" }))));
+  $("bunk").replaceChildren(...g.unknown.map(([a, b]) => el("li", {}, a, el("small", { lang: "en", className: "soft", textContent: b })))); $("bsrc").replaceChildren("מקור: ", ...link(g.url, g.source));
+}
+
 const plain = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0591-\u05c7״"׳'’]/g, "");
 const everything = () => [...new Map([...terms, ...mine].map(t => [t.id, t])).values()];
 const link = (url, name) => /^https:\/\//.test(url || "") ? [el("a", { href: url, textContent: name || "מקור" })] : [];
@@ -157,23 +243,30 @@ function drawTerms() {
   const shown = all.filter(t => (!c || t.cat === c) && rank(t) < 9).sort((a, b) => rank(a) - rank(b) || a.he.localeCompare(b.he, "he"));
   $("count").textContent = shown.length ? (shown.length === 1 ? "מונח אחד" : `${n(shown.length)} מונחים`) : "לא נמצא מונח מתאים. אפשר להוסיף אותו למטה.";
   $("list").replaceChildren(...shown.map(t => el("article", { id: "t-" + t.id }, el("h3", {}, t.he, el("span", { lang: "en", textContent: t.en })), el("p", { textContent: t.def_he }), ...(t.def_en ? [el("p", { lang: "en", textContent: t.def_en })] : []),
-    ...(t.own ? [el("p", { className: "soft see" }, t.by === "research" ? `נוסף במחקר היומי, ${he(t.added)}. ` : "נוסף באתר", ...link(t.source_url, t.source_name))] : []),
+    ...(t.own || t.by ? [el("p", { className: "soft see" }, t.by === "research" ? `נוסף במחקר היומי, ${he(t.added)}. ` : "נוסף באתר", ...link(t.source_url, t.source_name))] : []),
     ...((t.see || []).some(s => byId.has(s)) ? [el("p", { className: "see" }, "ראו גם: ", ...t.see.filter(s => byId.has(s)).flatMap((s, i) => [i ? ", " : "", el("a", { href: "#t-" + s, textContent: byId.get(s).he })]))] : []))));
 }
-function jump() { const id = location.hash.slice(1); if (!id.startsWith("t-")) return; if (!$(id)) { $("q").value = ""; $("cat").value = ""; drawTerms(); } for (const x of document.querySelectorAll(".hit")) x.classList.remove("hit"); $(id)?.classList.add("hit"); $(id)?.scrollIntoView({ block: "center" }); }
-$("q").oninput = $("cat").onchange = drawTerms; addEventListener("hashchange", jump);
+function route() {
+  const id = location.hash.slice(1), views = [...document.querySelectorAll("[data-view]")], term = id.startsWith("t-"), v = term ? "terms-page" : views.some(x => x.dataset.view === id) ? id : "solar";
+  for (const x of views) x.hidden = x.dataset.view !== v;
+  for (const a of $("nav").children) { if (a.hash === "#" + v) { a.setAttribute("aria-current", "page"); $("nav").scrollTo({ left: a.offsetLeft - ($("nav").clientWidth - a.offsetWidth) / 2 }); } else a.removeAttribute("aria-current"); }
+  for (const x of document.querySelectorAll(".hit")) x.classList.remove("hit");
+  if (!term) return scrollTo(0, 0);
+  if (!$(id)) { $("q").value = ""; $("cat").value = ""; drawTerms(); } $(id)?.classList.add("hit"); $(id)?.scrollIntoView({ block: "center" });
+}
+$("q").oninput = $("cat").onchange = drawTerms; addEventListener("hashchange", route); route();
 
 // חדשות ותוכנית: נכתבות במסד הנתונים על ידי המחקר היומי
 let news = [], plan = [], ran = "", all4 = false;
 const kinds = { confirmed: "ממצא שפורסם", early: "ממצא ראשוני, עוד לא סופי", update: "עדכון משימה" };
 function drawNews() {
-  $("new").hidden = !news.length; $("ran").textContent = ran ? `נבדק לאחרונה ב-${he(ran)}. כל ידיעה נבדקה מול המקור שלה.` : ""; $("moreNews").hidden = all4 || news.length <= 5;
+  $("ran").textContent = ran ? `נבדק לאחרונה ב-${he(ran)}. כל ידיעה נבדקה מול המקור שלה.` : "העדכונים מופיעים כשפותחים את האתר בחשבון Claude."; $("teaser").replaceChildren(...(news[0] ? ["חדש: ", el("a", { href: "#updates", textContent: news[0].title_he })] : [])); $("moreNews").hidden = all4 || news.length <= 5;
   $("news").replaceChildren(...news.slice(0, all4 ? 200 : 5).map(x => el("article", {}, el("small", { textContent: `${he(x.date)} · ${kinds[x.status] || ""}` }), el("h3", { textContent: x.title_he }), el("p", { textContent: x.text_he }), el("p", { lang: "en" }, el("b", { textContent: x.title_en + ". " }), String(x.text_en)),
     el("p", { className: "see" }, ...link(x.url, "מקור: " + x.source), ...(x.terms || []).flatMap(t => { const y = everything().find(z => z.id === t); return y ? [" · ", el("a", { href: "#t-" + t, textContent: y.he })] : []; })))));
 }
 $("moreNews").onclick = () => { all4 = true; drawNews(); };
 function drawPlan() {
-  $("plan").hidden = !plan.length; const a = everything(); let now = false;
+  const a = everything(); let now = false;
   $("stages").replaceChildren(...plan.map(p => { const c = a.filter(t => (p.cats || []).includes(t.cat)).length, open = c < p.target, cur = open && !now; if (cur) now = true;
     return el("li", { className: cur ? "now" : "" }, el("h3", {}, p.he, el("span", { textContent: `${n(c)}/${n(p.target)}` })), el("div", { className: "bar" }, el("i", { style: `width:${Math.min(100, c / p.target * 100)}%` })), el("div", { textContent: p.what_he }), el("div", { lang: "en", textContent: p.en })); }));
 }
@@ -192,11 +285,11 @@ const load = async f => { const r = await fetch("data/" + f); if (!r.ok) throw n
 (async () => {
   try {
     const x = await load("index.json"); cats = x.categories;
-    const [b, near, ...t] = await Promise.all([load(x.bodies), load(x.near), ...x.terms.map(load)]); bodies = b; terms = t.flat();
+    const [b, near, gal, grp, bang, ...t] = await Promise.all([load(x.bodies), load(x.near), load(x.galaxy), load(x.group), load(x.bigbang), ...x.terms.map(load)]); bodies = b; terms = t.flat();
     for (const c of cats) { $("cat").append(el("option", { value: c.id, textContent: c.he })); $("f-cat").append(el("option", { value: c.id, textContent: c.he })); }
     $("names").replaceChildren(...bodies.map(p => p.btn = el("button", { textContent: p.he, onclick: () => pick(p.id) })));
     $("upd").textContent = "בסיס הידע עודכן ב-" + x.updated.split("-").reverse().join(".") + ".";
-    drawMap(); pick(chosen); drawNear(near); drawTerms(); jump();
+    drawMap(); pick(chosen); drawNear(near); drawGalaxy(gal); drawGroup(grp); drawBang(bang); drawTerms(); drawNews(); drawPlan(); route();
   } catch { $("body").textContent = "בסיס הידע לא נטען. רעננו את העמוד."; return; }
   db = await window.claude?.use?.("db").catch(() => null) || null;
   if (!db) { $("addNote").textContent = "כדי להוסיף מונחים צריך לפתוח את האתר בחשבון Claude עם הרשאת עריכה."; return; }

@@ -1,0 +1,9 @@
+[
+{"id": "mw", "he": "שביל החלב", "en": "Milky Way", "kly": 0, "size": 54, "color": "#ffd9a0", "x": -150, "y": 120, "term": "milky-way", "about_he": "אנחנו כאן. השנייה בגודלה בקבוצה.", "about_en": "We are here. The second largest in the group."},
+{"id": "lmc", "he": "ענן מגלן הגדול", "en": "Large Magellanic Cloud", "kly": 160, "size": 20, "color": "#8fd0d8", "x": -245, "y": 205, "term": "magellanic-clouds", "about_he": "גלקסיית לוויין שלנו. נראית בעין מחצי הכדור הדרומי.", "about_en": "A satellite of ours, visible by eye from the southern hemisphere."},
+{"id": "smc", "he": "ענן מגלן הקטן", "en": "Small Magellanic Cloud", "kly": 200, "size": 14, "color": "#8fd0d8", "x": -120, "y": 262, "term": "magellanic-clouds", "about_he": "לוויין נוסף שלנו, קטן יותר.", "about_en": "Another, smaller satellite of ours."},
+{"id": "n6822", "he": "הגלקסיה של ברנרד", "en": "Barnard's Galaxy (NGC 6822)", "kly": 1600, "size": 14, "color": "#b8c7ff", "x": -262, "y": -40, "term": "dwarf-galaxy", "about_he": "גלקסיה ננסית לא סדירה, שנולדים בה כוכבים.", "about_en": "An irregular dwarf galaxy where stars are forming."},
+{"id": "m31", "he": "אנדרומדה", "en": "Andromeda (M31)", "kly": 2500, "size": 78, "color": "#ffc79a", "x": 165, "y": -150, "term": "andromeda", "about_he": "הגדולה בקבוצה. הדבר הרחוק ביותר שרוב האנשים יכולים לראות בעין.", "about_en": "The largest in the group, and the farthest thing most people can see by eye."},
+{"id": "m33", "he": "המשולש", "en": "Triangulum (M33)", "kly": 2700, "size": 34, "color": "#9fd9e6", "x": 285, "y": 55, "term": "triangulum", "about_he": "השלישית בגודלה, גלקסיה ספירלית בלי מוט.", "about_en": "The third largest, a spiral without a bar."},
+{"id": "wlm", "he": "וולף-לונדמרק-מלוט", "en": "Wolf-Lundmark-Melotte (WLM)", "kly": 3000, "size": 12, "color": "#b8c7ff", "x": 90, "y": 235, "term": "dwarf-galaxy", "about_he": "גלקסיה ננסית בודדת בקצה הקבוצה.", "about_en": "A lonely dwarf galaxy at the group's edge."}
+]

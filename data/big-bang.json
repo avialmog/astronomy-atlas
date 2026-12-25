@@ -1,0 +1,127 @@
+{
+ "stages": [
+  {
+   "t_he": "הרגע הראשון",
+   "t_en": "First instant",
+   "title_he": "אינפלציה",
+   "title_en": "Inflation",
+   "color": "#fff6dc",
+   "term": "inflation",
+   "text_he": "המרחב מתפשט במהירות עצומה בשבריר שנייה. מה היה לפני כן, אם בכלל, לא ידוע.",
+   "text_en": "Space expands enormously in a fraction of a second. What came before, if anything, is not known."
+  },
+  {
+   "t_he": "מיליונית השנייה",
+   "t_en": "One microsecond",
+   "title_he": "החלקיקים הראשונים",
+   "title_en": "First particles",
+   "color": "#ffe08a",
+   "term": "big-bang",
+   "text_he": "היקום מתקרר מספיק כדי שייווצרו פרוטונים ונייטרונים.",
+   "text_en": "The universe cools enough for protons and neutrons to form."
+  },
+  {
+   "t_he": "3 דקות",
+   "t_en": "3 minutes",
+   "title_he": "הגרעינים הראשונים",
+   "title_en": "First nuclei",
+   "color": "#ffb85c",
+   "term": "nucleosynthesis",
+   "text_he": "נוצרים גרעיני מימן והליום. חום של כמיליארד מעלות.",
+   "text_en": "Hydrogen and helium nuclei form, at about a billion degrees."
+  },
+  {
+   "t_he": "380,000 שנה",
+   "t_en": "380,000 years",
+   "title_he": "האור הראשון",
+   "title_en": "First light",
+   "color": "#ff8a4c",
+   "term": "cosmic-background",
+   "text_he": "נוצרים אטומים, היקום נעשה שקוף, ואת האור הזה עוד רואים היום.",
+   "text_en": "Atoms form, the universe turns transparent, and we still see that light today."
+  },
+  {
+   "t_he": "כ-200 מיליון שנה",
+   "t_en": "About 200 million years",
+   "title_he": "הכוכבים הראשונים",
+   "title_en": "First stars",
+   "color": "#7fb3bd",
+   "term": "dark-ages",
+   "text_he": "כוח המשיכה אוסף גז לכוכבים, ותקופת החושך נגמרת. הזמן המדויק עוד נחקר.",
+   "text_en": "Gravity gathers gas into stars and the dark ages end. The exact time is still being studied."
+  },
+  {
+   "t_he": "9.2 מיליארד שנה",
+   "t_en": "9.2 billion years",
+   "title_he": "השמש וכדור הארץ",
+   "title_en": "The Sun and Earth",
+   "color": "#ffc36b",
+   "term": "solar-system",
+   "text_he": "מערכת השמש נוצרת בשביל החלב, לפני כ-4.6 מיליארד שנה.",
+   "text_en": "The Solar System forms in the Milky Way, about 4.6 billion years ago."
+  },
+  {
+   "t_he": "13.8 מיליארד שנה",
+   "t_en": "13.8 billion years",
+   "title_he": "היום",
+   "title_en": "Today",
+   "color": "#4f9fd9",
+   "term": "observable-universe",
+   "text_he": "היקום ממשיך להתפשט, ובקצב מואץ.",
+   "text_en": "The universe is still expanding, and faster and faster."
+  }
+ ],
+ "evidence": [
+  [
+   "גלקסיות רחוקות מתרחקות, וככל שהן רחוקות יותר הן מתרחקות מהר יותר.",
+   "Distant galaxies are receding, and the farther they are, the faster.",
+   "redshift"
+  ],
+  [
+   "קרינת הרקע מגיעה מכל כיוון בשמיים, כמעט באותו חום.",
+   "The background radiation comes from everywhere in the sky at almost the same temperature.",
+   "cosmic-background"
+  ],
+  [
+   "כמות המימן וההליום ביקום מתאימה לחישוב.",
+   "The amounts of hydrogen and helium match the calculation.",
+   "nucleosynthesis"
+  ]
+ ],
+ "content": [
+  [
+   "אנרגיה אפלה",
+   "Dark energy",
+   68,
+   "dark-energy"
+  ],
+  [
+   "חומר אפל",
+   "Dark matter",
+   27,
+   "dark-matter"
+  ],
+  [
+   "חומר רגיל: כוכבים, גז, אנחנו",
+   "Ordinary matter: stars, gas, us",
+   5,
+   "star"
+  ]
+ ],
+ "unknown": [
+  [
+   "מה היה לפני, אם יש לשאלה הזאת משמעות",
+   "What came before, if the question has meaning"
+  ],
+  [
+   "למה שתי שיטות נותנות קצב התפשטות שונה, כ-67 או כ-73",
+   "Why two methods give different expansion rates, about 67 or 73"
+  ],
+  [
+   "מה הן האנרגיה האפלה והחומר האפל",
+   "What dark energy and dark matter are"
+  ]
+ ],
+ "source": "NASA",
+ "url": "https://science.nasa.gov/universe/overview/"
+}
