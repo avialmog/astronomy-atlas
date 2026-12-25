@@ -51,12 +51,28 @@
    "id": "cosmos",
    "he": "היקום והמפץ הגדול",
    "en": "The universe and the Big Bang"
+  },
+  {
+   "id": "moons",
+   "he": "כוכבי לכת וירחים לעומק",
+   "en": "Planets and moons in depth"
+  },
+  {
+   "id": "exoplanets",
+   "he": "כוכבי לכת חוץ-שמשיים",
+   "en": "Exoplanets"
+  },
+  {
+   "id": "light",
+   "he": "אור ומדידה",
+   "en": "Light and measurement"
   }
  ],
  "terms": [
   "terms-solar-system.json",
   "terms-galaxy.json",
-  "terms-cosmos.json"
+  "terms-cosmos.json",
+  "terms-wide.json"
  ],
  "bodies": "bodies.json",
  "near": "near-earth.json",
