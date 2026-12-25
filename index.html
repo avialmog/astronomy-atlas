@@ -260,7 +260,7 @@ $("q").oninput = $("cat").onchange = drawTerms; addEventListener("hashchange", r
 let news = [], plan = [], ran = "", all4 = false;
 const kinds = { confirmed: "ממצא שפורסם", early: "ממצא ראשוני, עוד לא סופי", update: "עדכון משימה" };
 function drawNews() {
-  $("ran").textContent = ran ? `נבדק לאחרונה ב-${he(ran)}. כל ידיעה נבדקה מול המקור שלה.` : "העדכונים מופיעים כשפותחים את האתר בחשבון Claude."; $("teaser").replaceChildren(...(news[0] ? ["חדש: ", el("a", { href: "#updates", textContent: news[0].title_he })] : [])); $("moreNews").hidden = all4 || news.length <= 5;
+  $("ran").textContent = ran ? `נבדק לאחרונה ב-${he(ran)}. כל ידיעה נבדקה מול המקור שלה.` : "אין עדכונים להצגה כרגע."; $("teaser").replaceChildren(...(news[0] ? ["חדש: ", el("a", { href: "#updates", textContent: news[0].title_he })] : [])); $("moreNews").hidden = all4 || news.length <= 5;
   $("news").replaceChildren(...news.slice(0, all4 ? 200 : 5).map(x => el("article", {}, el("small", { textContent: `${he(x.date)} · ${kinds[x.status] || ""}` }), el("h3", { textContent: x.title_he }), el("p", { textContent: x.text_he }), el("p", { lang: "en" }, el("b", { textContent: x.title_en + ". " }), String(x.text_en)),
     el("p", { className: "see" }, ...link(x.url, "מקור: " + x.source), ...(x.terms || []).flatMap(t => { const y = everything().find(z => z.id === t); return y ? [" · ", el("a", { href: "#t-" + t, textContent: y.he })] : []; })))));
 }
@@ -292,14 +292,16 @@ const load = async f => { const r = await fetch("data/" + f); if (!r.ok) throw n
     drawMap(); pick(chosen); drawNear(near); drawGalaxy(gal); drawGroup(grp); drawBang(bang); drawTerms(); drawNews(); drawPlan(); route();
   } catch { $("body").textContent = "בסיס הידע לא נטען. רעננו את העמוד."; return; }
   db = await window.claude?.use?.("db").catch(() => null) || null;
-  if (!db) await load("snapshot.json").then(x => { news = x.news; plan = x.stages; ran = x.last_run; drawNews(); drawPlan(); }).catch(() => {}); // עותק לאתר מחוץ ל-Claude
-  if (!db) { $("addNote").textContent = "כדי להוסיף מונחים צריך לפתוח את האתר בחשבון Claude עם הרשאת עריכה."; return; }
-  db.collection("terms").onSnapshot(s => { mine = s.docs.map(d => { const v = d.data(); return { ...v, id: d.id, he: String(v.he || ""), en: String(v.en || ""), see: Array.isArray(v.see) ? v.see : [], own: true }; }); drawTerms(); drawPlan(); }, () => {});
-  const watch = (c, f) => db.collection(c).onSnapshot(s => f(s.docs.map(d => ({ ...d.data(), id: d.id }))), () => {});
+  // בתוך Claude הנתונים מגיעים ממסד הנתונים; מחוצה לו, מהעותק היומי ב-data/snapshot.json
+  const copy = db ? {} : await load("snapshot.json").catch(() => ({}));
+  if (!db) $("addNote").textContent = "כדי להוסיף מונחים צריך לפתוח את האתר בחשבון Claude עם הרשאת עריכה.";
+  const watch = (c, f) => db ? db.collection(c).onSnapshot(s => f(s.docs.map(d => ({ ...d.data(), id: d.id }))), () => {}) : f(copy[c] || []);
   watch("categories", a => { for (const c of a) if (!cats.some(x => x.id === c.id)) { cats.push(c); for (const i of ["cat", "f-cat"]) $(i).append(el("option", { value: c.id, textContent: c.he })); } });
+  watch("terms", a => { mine = a.map(v => ({ ...v, he: String(v.he || ""), en: String(v.en || ""), see: Array.isArray(v.see) ? v.see : [], own: true })); drawTerms(); drawPlan(); });
   watch("news", a => { news = a.sort((x, y) => String(y.date).localeCompare(String(x.date))); drawNews(); });
   watch("research", a => { plan = a.find(x => x.id === "plan")?.stages || []; ran = a.find(x => x.id === "notes")?.last_run || ""; drawPlan(); drawNews(); });
   watch("facts", a => { for (const f of a) { const b = bodies.find(x => x.id === f.id); if (b && Number.isFinite(f.moons)) b.moons = f.moons; if (f.id === "numbers" && Array.isArray(f.items)) $("nums").replaceChildren(...f.items.map(x => el("div", {}, el("b", { textContent: n(Number(x.value)) }), String(x.he), el("br"), ...link(x.url, x.source)))); } if (a.length) pick(chosen); });
+  if (!db) route();
 })();
 }
 </script>
