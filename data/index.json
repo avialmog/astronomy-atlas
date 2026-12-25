@@ -1,0 +1,41 @@
+{
+ "title": "אטלס מערכת השמש",
+ "updated": "2026-12-25",
+ "categories": [
+  {
+   "id": "basics",
+   "he": "יסודות",
+   "en": "Basics"
+  },
+  {
+   "id": "orbits",
+   "he": "מסלולים ותנועה",
+   "en": "Orbits and motion"
+  },
+  {
+   "id": "near",
+   "he": "קרוב לכדור הארץ",
+   "en": "Near Earth"
+  },
+  {
+   "id": "sun",
+   "he": "השמש",
+   "en": "The Sun"
+  },
+  {
+   "id": "small",
+   "he": "גופים קטנים",
+   "en": "Small bodies"
+  },
+  {
+   "id": "sky",
+   "he": "מה רואים בשמיים",
+   "en": "In the sky"
+  }
+ ],
+ "terms": [
+  "terms-solar-system.json"
+ ],
+ "bodies": "bodies.json",
+ "near": "near-earth.json"
+}

@@ -1,0 +1,11 @@
+[
+{"he": "L1 ו-L2, ליד טלסקופ וב", "en": "L1 and L2, near Webb", "km": 1500000, "term": "lagrange-point"},
+{"he": "הירח", "en": "The Moon", "km": 384400, "term": "moon"},
+{"he": "מסלול גאוסטציונרי", "en": "Geostationary orbit", "km": 35786, "term": "geo"},
+{"he": "לווייני GPS", "en": "GPS satellites", "km": 20200, "term": "meo"},
+{"he": "סוף המסלול הנמוך", "en": "Top of low Earth orbit", "km": 2000, "term": "leo"},
+{"he": "לווייני סטארלינק", "en": "Starlink satellites", "km": 550, "term": "satellite"},
+{"he": "תחנת החלל", "en": "Space station", "km": 400, "term": "iss"},
+{"he": "קו קרמן, גבול החלל", "en": "Kármán line, edge of space", "km": 100, "term": "karman-line"},
+{"he": "גובה טיסה של מטוס נוסעים", "en": "Airliner cruising height", "km": 11, "term": "atmosphere"}
+]
