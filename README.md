@@ -7,3 +7,5 @@
 
 הוספת תחום (למשל כוכבים וגלקסיות): יוצרים `data/terms-stars.json`, מוסיפים את שמו ל-`terms` ואת הנושאים החדשים ל-`categories`, ומריצים `node check.mjs`.
 מסד הנתונים של האתר, שהמחקר היומי כותב אליו: `terms` (מונח עם מזהה קיים מתקן את הקובץ), `categories`, `news`, `facts`, `research/plan`, `research/notes`.
+
+`data/snapshot.json`: עותק של החדשות והתוכנית, לאתר שרץ מחוץ ל-Claude (למשל GitHub Pages).

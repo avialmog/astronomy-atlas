@@ -292,6 +292,7 @@ const load = async f => { const r = await fetch("data/" + f); if (!r.ok) throw n
     drawMap(); pick(chosen); drawNear(near); drawGalaxy(gal); drawGroup(grp); drawBang(bang); drawTerms(); drawNews(); drawPlan(); route();
   } catch { $("body").textContent = "בסיס הידע לא נטען. רעננו את העמוד."; return; }
   db = await window.claude?.use?.("db").catch(() => null) || null;
+  if (!db) await load("snapshot.json").then(x => { news = x.news; plan = x.stages; ran = x.last_run; drawNews(); drawPlan(); }).catch(() => {}); // עותק לאתר מחוץ ל-Claude
   if (!db) { $("addNote").textContent = "כדי להוסיף מונחים צריך לפתוח את האתר בחשבון Claude עם הרשאת עריכה."; return; }
   db.collection("terms").onSnapshot(s => { mine = s.docs.map(d => { const v = d.data(); return { ...v, id: d.id, he: String(v.he || ""), en: String(v.en || ""), see: Array.isArray(v.see) ? v.see : [], own: true }; }); drawTerms(); drawPlan(); }, () => {});
   const watch = (c, f) => db.collection(c).onSnapshot(s => f(s.docs.map(d => ({ ...d.data(), id: d.id }))), () => {});

@@ -1,0 +1,181 @@
+{
+ "last_run": "2026-12-25",
+ "stages": [
+  {
+   "he": "מערכת השמש והחלל הקרוב",
+   "en": "Solar System and near space",
+   "cats": [
+    "basics",
+    "orbits",
+    "near",
+    "sun",
+    "small",
+    "sky"
+   ],
+   "target": 110,
+   "what_he": "הבסיס: כוכבי לכת, מסלולים, לוויינים וגופים קטנים."
+  },
+  {
+   "he": "שביל החלב וגלקסיות",
+   "en": "The Milky Way and galaxies",
+   "cats": [
+    "galaxies"
+   ],
+   "target": 60,
+   "what_he": "המבנה של הגלקסיה שלנו, חורים שחורים וגלקסיות אחרות."
+  },
+  {
+   "he": "היקום והמפץ הגדול",
+   "en": "The universe and the Big Bang",
+   "cats": [
+    "cosmos"
+   ],
+   "target": 40,
+   "what_he": "המפץ הגדול, התפשטות היקום, חומר אפל ואנרגיה אפלה."
+  },
+  {
+   "he": "כוכבים",
+   "en": "Stars",
+   "cats": [
+    "stars"
+   ],
+   "target": 50,
+   "what_he": "איך כוכבים נולדים, חיים ומתים, וסוגי הכוכבים."
+  },
+  {
+   "he": "כוכבי לכת וירחים לעומק",
+   "en": "Planets and moons in depth",
+   "cats": [
+    "moons"
+   ],
+   "target": 40,
+   "what_he": "הירחים הגדולים, הרי געש, אוקיינוסים מתחת לקרח וטבעות."
+  },
+  {
+   "he": "משימות וטלסקופים",
+   "en": "Missions and telescopes",
+   "cats": [
+    "missions"
+   ],
+   "target": 40,
+   "what_he": "חלליות, גששים וטלסקופים, ומה כל אחד גילה."
+  },
+  {
+   "he": "כוכבי לכת מחוץ למערכת השמש",
+   "en": "Exoplanets",
+   "cats": [
+    "exoplanets"
+   ],
+   "target": 40,
+   "what_he": "איך מוצאים אותם, אילו סוגים יש, ומה זה אזור מיושב."
+  },
+  {
+   "he": "אור ומדידה",
+   "en": "Light and measurement",
+   "cats": [
+    "light"
+   ],
+   "target": 40,
+   "what_he": "איך לומדים מהאור על גופים שאי אפשר להגיע אליהם."
+  },
+  {
+   "he": "תצפית מישראל",
+   "en": "Observing from Israel",
+   "cats": [
+    "observing"
+   ],
+   "target": 20,
+   "what_he": "קבוצות כוכבים, ציוד, ומה רואים בכל עונה."
+  }
+ ],
+ "news": [
+  {
+   "id": "2026-12-18-bepicolombo",
+   "date": "2026-12-18",
+   "added": "2026-12-25",
+   "status": "update",
+   "title_he": "בפי-קולומבו מקיפה את חמה, אבל מגן השמש לא נפרד",
+   "title_en": "BepiColombo is orbiting Mercury, but its sunshield has not come off",
+   "text_he": "החללית נכנסה למסלול סביב חמה ב-21 בנובמבר, וב-9 עד 10 בדצמבר נפרדה לשתי חלליות, אירופית ויפנית. ב-18 בדצמבר התברר שמגן השמש עדיין מחובר לחללית האירופית. היא במצב בטוח, ועדכון צפוי עד אמצע ינואר. שלב המדע מתוכנן לאפריל 2027.",
+   "text_en": "The spacecraft reached Mercury orbit on 21 November and split into a European and a Japanese orbiter on 9 to 10 December. On 18 December the team found the sunshield still attached to the European one. It is safe, with an update due by mid-January. Science is planned from April 2027.",
+   "source": "ESA",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+   "terms": [
+    "bepicolombo",
+    "orbit"
+   ]
+  },
+  {
+   "id": "2026-12-10-rubin-thor",
+   "date": "2026-12-10",
+   "added": "2026-12-25",
+   "status": "early",
+   "title_he": "כ-6,200 גופים חדשים אפשריים במערכת השמש",
+   "title_en": "About 6,200 possible new objects in the Solar System",
+   "text_he": "אלגוריתם בשם THOR חיפש בתמונות של מצפה רובין וחיבר נקודות אור מלילות שונים. רוב הגופים הם בחגורת האסטרואידים. הממצאים עוד לא אושרו כולם: כ-1,000 מהם ממתינים אצל מרכז כוכבי הלכת הקטנים.",
+   "text_en": "An algorithm called THOR linked points of light from different nights in Rubin Observatory images. Most of the objects are in the asteroid belt. Not all are confirmed: about 1,000 are on hold at the Minor Planet Center.",
+   "source": "The Columbian",
+   "url": "https://www.columbian.com/news/2026/dec/21/6000-plus-new-objects-found-cruising-through-solar-system/",
+   "terms": [
+    "rubin-observatory",
+    "minor-planet-center",
+    "asteroid-belt",
+    "neo"
+   ]
+  },
+  {
+   "id": "2026-12-08-imap",
+   "date": "2026-12-08",
+   "added": "2026-12-25",
+   "status": "early",
+   "title_he": "IMAP גילתה מבנים חדשים בקצה מערכת השמש",
+   "title_en": "IMAP found new structures at the Solar System's edge",
+   "text_he": "החללית של נאס״א מיפתה את ההליוספרה וראתה בה ״חוט״ דק שלא הוכר. הוא רומז ששולי הבועה גליים ומשתנים עם הזמן. לפי הנתונים, אנחנו נמצאים במקום שבו שני ענני גז בין-כוכביים נפגשים.",
+   "text_en": "NASA's spacecraft mapped the heliosphere and saw a thin filament not known before. It suggests the bubble's edge is scalloped and changes over time. The data also place us where two interstellar clouds meet.",
+   "source": "NASA",
+   "url": "https://svs.gsfc.nasa.gov/15125/",
+   "terms": [
+    "imap",
+    "heliosphere",
+    "interstellar-cloud"
+   ]
+  },
+  {
+   "id": "2026-12-07-roman-milky-way",
+   "date": "2026-12-07",
+   "added": "2026-12-25",
+   "status": "confirmed",
+   "title_he": "טלסקופ רומן צילם את לב שביל החלב: כ-300 מיליון כוכבים",
+   "title_en": "Roman photographed the heart of the Milky Way: about 300 million stars",
+   "text_he": "הטלסקופ החדש של נאס״א צילם את אזור מרכז הגלקסיה בפחות מיממה, בפסיפס של 28 שדות ראייה. בהמשך הוא יצלם את האזור כל 12 דקות, כדי למצוא כוכבי לכת, גם כאלה שאינם מקיפים שום כוכב.",
+   "text_en": "NASA's new telescope imaged the region of the galaxy's centre in under a day, as a mosaic of 28 fields. It will later return every 12 minutes to look for planets, including ones that orbit no star.",
+   "source": "NASA",
+   "url": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/",
+   "terms": [
+    "roman",
+    "galactic-center",
+    "bulge-survey",
+    "microlensing",
+    "rogue-planet"
+   ]
+  },
+  {
+   "id": "2026-12-02-gaia-dr4",
+   "date": "2026-12-02",
+   "added": "2026-12-25",
+   "status": "confirmed",
+   "title_he": "גאיה פרסמה את המפה המפורטת ביותר של שביל החלב",
+   "title_en": "Gaia released its most detailed map of the Milky Way",
+   "text_he": "המהדורה הרביעית כוללת 2.8 מיליארד גופים, מהם כמעט 2 מיליארד כוכבים בשביל החלב. נמצאו בה 23 חורים שחורים רדומים נוספים, כל אחד כבד מחמש שמשות, ואלפי כוכבי לכת אפשריים סביב כוכבים אחרים.",
+   "text_en": "The fourth release covers 2.8 billion objects, nearly 2 billion of them Milky Way stars. It adds 23 dormant black holes, each heavier than five Suns, and thousands of possible planets around other stars.",
+   "source": "ESA",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+   "terms": [
+    "gaia",
+    "dormant-black-hole",
+    "exoplanet",
+    "milky-way"
+   ]
+  }
+ ]
+}
