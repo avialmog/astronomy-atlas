@@ -6,4 +6,4 @@
 - `data/bodies.json`: כוכבי הלכת. `data/near-earth.json`: סולם הגבהים.
 
 הוספת תחום (למשל כוכבים וגלקסיות): יוצרים `data/terms-stars.json`, מוסיפים את שמו ל-`terms` ואת הנושאים החדשים ל-`categories`, ומריצים `node check.mjs`.
-מונחים שנוספו דרך הטופס באתר נשמרים באוסף `terms` במסד הנתונים שלו.
+מסד הנתונים של האתר, שהמחקר היומי כותב אליו: `terms` (מונח עם מזהה קיים מתקן את הקובץ), `categories`, `news`, `facts`, `research/plan`, `research/notes`.

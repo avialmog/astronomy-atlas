@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>אטלס מערכת השמש</title>
-<meta name="claude:search" content="Interactive Hebrew and English atlas of the Solar System and near-Earth space. A moving map shows where the planets are on any date, a height ladder runs from airliners to the Moon and beyond, and a searchable bilingual glossary explains astronomy terms. Readers can add terms of their own. Dark petrol page with an orange Sun; also an astronomy dictionary or space encyclopedia.">
+<meta name="claude:search" content="Interactive Hebrew and English atlas of the Solar System and near-Earth space. A daily research section lists sourced space news. A moving map shows where the planets are on any date, a height ladder runs from airliners to the Moon and beyond, and a searchable bilingual glossary explains astronomy terms. Readers can add terms of their own. Dark petrol page with an orange Sun; also an astronomy dictionary or space encyclopedia.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Secular+One&display=swap">
 <style>
@@ -42,6 +42,15 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
 </div></header>
 
 <style>
+.new{background:#ff8a4c;color:#1b0d05}.new a,.new .soft{color:#1b0d05}
+#news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,4vw,56px);margin-top:22px}#news article{border-top:2px solid #1b0d05;padding-top:14px}
+#news article:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(24px,4vw,56px)}#news article:first-child>:nth-child(-n+2),#news article:first-child .see{grid-column:1/-1}#news article:first-child h3{font-size:clamp(26px,3.4vw,34px)}
+#news h3{margin:4px 0 0}#news p{margin-top:8px}#news small,#news .see{font-size:15px}#moreNews{margin-top:22px}
+@media(max-width:700px){#news,#news article:first-child{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="new band" id="new" hidden><div class="in"><h2>חדש במערכת השמש ומעבר לה</h2><p style="margin-top:10px" id="ran"></p><div id="news"></div><button id="moreNews" hidden>עדכונים קודמים</button></div></section>
+
+<style>
 .near{background:#d9e8e1;color:#0c2024}.near .soft{color:#3e5d5f}.near a{color:#a33a0c}
 #ladder{list-style:none;margin:26px 0 0;padding:0}#ladder li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 11em;gap:4px 18px;align-items:center;padding:9px 0;border-top:1px solid #a9c4bc}
 #ladder .bar{height:18px;background:#b4cdc6}#ladder .bar i{display:block;height:100%;background:#0f4c52}#ladder .edge .bar i{background:#d9531e}#ladder b{display:block}#ladder .far{font-weight:700}#ladder .far small{display:block;font-weight:400}
@@ -51,7 +60,7 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
 <section class="near band" id="near"><div class="in">
   <h2>החלל הקרוב מתחיל בגובה 100 ק״מ</h2><p style="margin-top:10px">כל מדרגה גדולה פי כמה מקודמתה, לכן אורך הפסים לוגריתמי. מתחת לכל מרחק: כמה זמן הייתה נמשכת נסיעה לשם במהירות 100 קמ״ש.</p>
   <ol id="ladder"></ol>
-  <div class="nums"><div><b>15,800</b>לוויינים פעילים בערך, נובמבר 2026<br><a href="https://sdup.esoc.esa.int/discosweb/statistics/">סוכנות החלל האירופית</a></div>
+  <div class="nums" id="nums"><div><b>15,800</b>לוויינים פעילים בערך, נובמבר 2026<br><a href="https://sdup.esoc.esa.int/discosweb/statistics/">סוכנות החלל האירופית</a></div>
   <div><b>47,280</b>עצמים במעקב סביב כדור הארץ, בערך, כולל פסולת חלל<br><a href="https://newspaceeconomy.ca/2026/11/03/updated-esa-space-environment-statistics/">נתוני ESA, נובמבר 2026</a></div>
   <div><b>41,958</b>אסטרואידים קרובים לכדור הארץ שהתגלו עד יולי 2026<br><a href="https://neo.ssa.esa.int/documents/d/guest/newsletter-july-2026">מרכז NEO של ESA</a></div></div>
 </div></section>
@@ -69,6 +78,13 @@ button{cursor:pointer}button:hover{border-color:var(--sun)}button[aria-pressed=t
   <div class="find"><input id="q" type="search" placeholder="חיפוש בעברית או באנגלית" aria-label="חיפוש מונח"><select id="cat" aria-label="נושא"><option value="">כל הנושאים</option></select></div>
   <p class="soft" id="count" aria-live="polite"></p><div id="list"></div>
 </div></section>
+
+<style>
+.plan{background:#d9e8e1;color:#0c2024}#stages{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(24px,4vw,56px)}
+#stages h3{display:flex;justify-content:space-between;gap:12px}#stages .bar{height:12px;background:#b4cdc6;margin:8px 0}#stages .bar i{display:block;height:100%;background:#0f4c52}#stages .now .bar i{background:#d9531e}
+@media(max-width:700px){#stages{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="plan band" id="plan" hidden><div class="in"><h2>לאן ממשיכים</h2><p style="margin-top:10px">כל יום נוספים עד חמישה מונחים מהשלב הנוכחי. המספר הוא כמות המונחים שכבר יש מתוך היעד.</p><ol id="stages"></ol></div></section>
 
 <section class="band" style="background:var(--deep)"><div class="in">
   <h2>הוספת מונח</h2><p class="soft" style="margin-top:10px" id="addNote">מונח שתוסיפו נשמר כאן ומופיע מיד במילון, עם הסימון ״נוסף באתר״.</p>
@@ -132,23 +148,41 @@ function drawNear(list) {
 }
 
 const plain = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0591-\u05c7״"׳'’]/g, "");
+const everything = () => [...new Map([...terms, ...mine].map(t => [t.id, t])).values()];
+const link = (url, name) => /^https:\/\//.test(url || "") ? [el("a", { href: url, textContent: name || "מקור" })] : [];
+const he = d => String(d || "").split("-").reverse().map(Number).join(".");
 function drawTerms() {
-  const q = plain($("q").value.trim()), c = $("cat").value, all = [...terms, ...mine], byId = new Map(all.map(t => [t.id, t]));
+  const q = plain($("q").value.trim()), c = $("cat").value, all = everything(), byId = new Map(all.map(t => [t.id, t]));
   const rank = t => !q ? 0 : plain(t.he).startsWith(q) || plain(t.en).startsWith(q) ? 0 : plain(t.he + " " + t.en).includes(q) ? 1 : plain(t.def_he + " " + t.def_en).includes(q) ? 2 : 9;
   const shown = all.filter(t => (!c || t.cat === c) && rank(t) < 9).sort((a, b) => rank(a) - rank(b) || a.he.localeCompare(b.he, "he"));
   $("count").textContent = shown.length ? (shown.length === 1 ? "מונח אחד" : `${n(shown.length)} מונחים`) : "לא נמצא מונח מתאים. אפשר להוסיף אותו למטה.";
   $("list").replaceChildren(...shown.map(t => el("article", { id: "t-" + t.id }, el("h3", {}, t.he, el("span", { lang: "en", textContent: t.en })), el("p", { textContent: t.def_he }), ...(t.def_en ? [el("p", { lang: "en", textContent: t.def_en })] : []),
-    ...(t.own ? [el("p", { className: "soft see", textContent: "נוסף באתר" })] : []),
+    ...(t.own ? [el("p", { className: "soft see" }, t.by === "research" ? `נוסף במחקר היומי, ${he(t.added)}. ` : "נוסף באתר", ...link(t.source_url, t.source_name))] : []),
     ...((t.see || []).some(s => byId.has(s)) ? [el("p", { className: "see" }, "ראו גם: ", ...t.see.filter(s => byId.has(s)).flatMap((s, i) => [i ? ", " : "", el("a", { href: "#t-" + s, textContent: byId.get(s).he })]))] : []))));
 }
 function jump() { const id = location.hash.slice(1); if (!id.startsWith("t-")) return; if (!$(id)) { $("q").value = ""; $("cat").value = ""; drawTerms(); } for (const x of document.querySelectorAll(".hit")) x.classList.remove("hit"); $(id)?.classList.add("hit"); $(id)?.scrollIntoView({ block: "center" }); }
 $("q").oninput = $("cat").onchange = drawTerms; addEventListener("hashchange", jump);
 
+// חדשות ותוכנית: נכתבות במסד הנתונים על ידי המחקר היומי
+let news = [], plan = [], ran = "", all4 = false;
+const kinds = { confirmed: "ממצא שפורסם", early: "ממצא ראשוני, עוד לא סופי", update: "עדכון משימה" };
+function drawNews() {
+  $("new").hidden = !news.length; $("ran").textContent = ran ? `נבדק לאחרונה ב-${he(ran)}. כל ידיעה נבדקה מול המקור שלה.` : ""; $("moreNews").hidden = all4 || news.length <= 5;
+  $("news").replaceChildren(...news.slice(0, all4 ? 200 : 5).map(x => el("article", {}, el("small", { textContent: `${he(x.date)} · ${kinds[x.status] || ""}` }), el("h3", { textContent: x.title_he }), el("p", { textContent: x.text_he }), el("p", { lang: "en" }, el("b", { textContent: x.title_en + ". " }), String(x.text_en)),
+    el("p", { className: "see" }, ...link(x.url, "מקור: " + x.source), ...(x.terms || []).flatMap(t => { const y = everything().find(z => z.id === t); return y ? [" · ", el("a", { href: "#t-" + t, textContent: y.he })] : []; })))));
+}
+$("moreNews").onclick = () => { all4 = true; drawNews(); };
+function drawPlan() {
+  $("plan").hidden = !plan.length; const a = everything(); let now = false;
+  $("stages").replaceChildren(...plan.map(p => { const c = a.filter(t => (p.cats || []).includes(t.cat)).length, open = c < p.target, cur = open && !now; if (cur) now = true;
+    return el("li", { className: cur ? "now" : "" }, el("h3", {}, p.he, el("span", { textContent: `${n(c)}/${n(p.target)}` })), el("div", { className: "bar" }, el("i", { style: `width:${Math.min(100, c / p.target * 100)}%` })), el("div", { textContent: p.what_he }), el("div", { lang: "en", textContent: p.en })); }));
+}
+
 // מונחים שנוספו באתר
 let db = null;
 $("add").onsubmit = async e => {
   e.preventDefault(); const v = i => $("f-" + i).value.trim(), say = t => $("said").textContent = t;
-  if ([...terms, ...mine].some(t => plain(t.en) === plain(v("en")) || plain(t.he) === plain(v("he")))) return say("המונח כבר נמצא במילון.");
+  if (everything().some(t => plain(t.en) === plain(v("en")) || plain(t.he) === plain(v("he")))) return say("המונח כבר נמצא במילון.");
   if (!db) return say("כאן אי אפשר לשמור. פתחו את האתר בחשבון Claude שלכם.");
   say("שומר…");
   try { const id = "own-" + Date.now().toString(36); await db.doc("terms/" + id).set({ he: v("he"), en: v("en"), def_he: v("dhe"), def_en: v("den"), cat: $("f-cat").value, at: new Date().toISOString() }); say("נוסף: " + v("he")); for (const i of ["he", "en", "dhe", "den"]) $("f-" + i).value = ""; }
@@ -166,7 +200,12 @@ const load = async f => { const r = await fetch("data/" + f); if (!r.ok) throw n
   } catch { $("body").textContent = "בסיס הידע לא נטען. רעננו את העמוד."; return; }
   db = await window.claude?.use?.("db").catch(() => null) || null;
   if (!db) { $("addNote").textContent = "כדי להוסיף מונחים צריך לפתוח את האתר בחשבון Claude עם הרשאת עריכה."; return; }
-  db.collection("terms").onSnapshot(s => { mine = s.docs.map(d => { const v = d.data(); return { ...v, id: d.id, he: String(v.he || ""), en: String(v.en || ""), own: true }; }); drawTerms(); }, () => {});
+  db.collection("terms").onSnapshot(s => { mine = s.docs.map(d => { const v = d.data(); return { ...v, id: d.id, he: String(v.he || ""), en: String(v.en || ""), see: Array.isArray(v.see) ? v.see : [], own: true }; }); drawTerms(); drawPlan(); }, () => {});
+  const watch = (c, f) => db.collection(c).onSnapshot(s => f(s.docs.map(d => ({ ...d.data(), id: d.id }))), () => {});
+  watch("categories", a => { for (const c of a) if (!cats.some(x => x.id === c.id)) { cats.push(c); for (const i of ["cat", "f-cat"]) $(i).append(el("option", { value: c.id, textContent: c.he })); } });
+  watch("news", a => { news = a.sort((x, y) => String(y.date).localeCompare(String(x.date))); drawNews(); });
+  watch("research", a => { plan = a.find(x => x.id === "plan")?.stages || []; ran = a.find(x => x.id === "notes")?.last_run || ""; drawPlan(); drawNews(); });
+  watch("facts", a => { for (const f of a) { const b = bodies.find(x => x.id === f.id); if (b && Number.isFinite(f.moons)) b.moons = f.moons; if (f.id === "numbers" && Array.isArray(f.items)) $("nums").replaceChildren(...f.items.map(x => el("div", {}, el("b", { textContent: n(Number(x.value)) }), String(x.he), el("br"), ...link(x.url, x.source)))); } if (a.length) pick(chosen); });
 })();
 }
 </script>
