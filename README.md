@@ -1,3 +1,5 @@
+<img src="icon.svg" width="96" height="96" alt="">
+
 # אטלס מערכת השמש
 
 - `index.html`: האתר. אין בו תוכן, רק תצוגה.
