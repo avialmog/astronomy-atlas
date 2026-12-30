@@ -284,6 +284,7 @@ $("add").onsubmit = async e => {
   try { const id = "own-" + Date.now().toString(36); await db.doc("terms/" + id).set({ he: v("he"), en: v("en"), def_he: v("dhe"), def_en: v("den"), cat: $("f-cat").value, at: new Date().toISOString() }); say("נוסף: " + v("he")); for (const i of ["he", "en", "dhe", "den"]) $("f-" + i).value = ""; }
   catch { say("לא נשמר. נסו שוב."); }
 };
+const updated = d => { $("upd").textContent = "בסיס הידע עודכן ב-" + d.split("-").reverse().join(".") + "."; };
 const load = async f => { const r = await fetch("data/" + f); if (!r.ok) throw new Error(f); return r.json(); };
 (async () => {
   try {
@@ -291,7 +292,7 @@ const load = async f => { const r = await fetch("data/" + f); if (!r.ok) throw n
     const [b, near, gal, grp, bang, ...t] = await Promise.all([load(x.bodies), load(x.near), load(x.galaxy), load(x.group), load(x.bigbang), ...x.terms.map(load)]); bodies = b; terms = t.flat();
     for (const c of cats) { $("cat").append(el("option", { value: c.id, textContent: c.he })); $("f-cat").append(el("option", { value: c.id, textContent: c.he })); }
     $("names").replaceChildren(...bodies.map(p => p.btn = el("button", { textContent: p.he, onclick: () => pick(p.id) })));
-    $("upd").textContent = "בסיס הידע עודכן ב-" + x.updated.split("-").reverse().join(".") + ".";
+    updated(x.updated);
     drawMap(); pick(chosen); drawNear(near); drawGalaxy(gal); drawGroup(grp); drawBang(bang); drawTerms(); drawNews(); drawPlan(); route();
   } catch { $("body").textContent = "בסיס הידע לא נטען. רעננו את העמוד."; return; }
   db = await window.claude?.use?.("db").catch(() => null) || null;
@@ -302,7 +303,7 @@ const load = async f => { const r = await fetch("data/" + f); if (!r.ok) throw n
   watch("categories", a => { for (const c of a) if (!cats.some(x => x.id === c.id)) { cats.push(c); for (const i of ["cat", "f-cat"]) $(i).append(el("option", { value: c.id, textContent: c.he })); } });
   watch("terms", a => { mine = a.map(v => ({ ...v, he: String(v.he || ""), en: String(v.en || ""), see: Array.isArray(v.see) ? v.see : [], own: true })); drawTerms(); drawPlan(); });
   watch("news", a => { news = a.sort((x, y) => String(y.date).localeCompare(String(x.date))); drawNews(); });
-  watch("research", a => { plan = a.find(x => x.id === "plan")?.stages || []; ran = a.find(x => x.id === "notes")?.last_run || ""; drawPlan(); drawNews(); });
+  watch("research", a => { plan = a.find(x => x.id === "plan")?.stages || []; ran = a.find(x => x.id === "notes")?.last_run || ""; if (ran) updated(ran); drawPlan(); drawNews(); });
   watch("facts", a => { for (const f of a) { const b = bodies.find(x => x.id === f.id); if (b && Number.isFinite(f.moons)) b.moons = f.moons; if (f.id === "numbers" && Array.isArray(f.items)) $("nums").replaceChildren(...f.items.map(x => el("div", {}, el("b", { textContent: n(Number(x.value)) }), String(x.he), el("br"), ...link(x.url, x.source)))); } if (a.length) pick(chosen); });
   if (!db) route();
 })();
